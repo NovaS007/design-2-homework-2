@@ -43,11 +43,11 @@ public class Book extends MediaItem {
 
     @Override
     public String summary() {
-        return mediaType + ", " +
-                getId() + ", " +
-                author + ", " +
-                getTitle() + ", " +
-                year + ", " +
+        return mediaType + "," +
+                getId() + "," +
+                author + "," +
+                getTitle() + "," +
+                year + "," +
                 pageCount;
     }
 }

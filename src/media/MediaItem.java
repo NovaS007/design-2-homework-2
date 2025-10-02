@@ -1,6 +1,8 @@
 package media;
 
-public abstract class MediaItem {
+import java.io.Serializable;
+
+public abstract class MediaItem implements Serializable {
     private int id;
     private String title;
 

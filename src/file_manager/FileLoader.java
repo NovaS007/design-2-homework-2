@@ -7,7 +7,7 @@ import java.util.ArrayList;
 
 public class FileLoader {
 
-    public ArrayList<MediaItem> loadTextFile(String fileNameText) {
+    public static ArrayList<MediaItem> loadTextFile(String fileNameText) {
         try (BufferedReader bufferedReader = new BufferedReader(new FileReader(fileNameText))) {
 
             String line;
@@ -57,30 +57,27 @@ public class FileLoader {
         }
     }
 
-    public ArrayList<MediaItem> loadBinaryFile(String fileNameBin) {
+    public static ArrayList<MediaItem> loadBinaryFile(String fileNameBin) throws IOException {
         try (ObjectInputStream objectInputStream = new ObjectInputStream
                 (new FileInputStream(fileNameBin))) {
-            ArrayList<MediaItem> loadedMovies = new ArrayList<>();
-
-            while (objectInputStream != null) {
-                MediaItem mediaItem = (MediaItem) objectInputStream.readObject();
-                loadedMovies.add(mediaItem);
-            }
-
+            ArrayList<MediaItem> loadedMovies;
+            loadedMovies = (ArrayList<MediaItem>) objectInputStream.readObject();
 
             return loadedMovies;
-        }
 
-        catch (FileNotFoundException fileNotFoundException) {
-            throw new RuntimeException(fileNotFoundException);
-        }
 
-        catch (IOException ioException) {
-            throw new RuntimeException(ioException);
-        }
-
-        catch (ClassNotFoundException classNotFoundException) {
-            throw new RuntimeException(classNotFoundException);
+//            while (objectInputStream != null) {
+//                MediaItem mediaItem = (MediaItem) objectInputStream.readObject();
+//                loadedMovies.add(mediaItem);
+//            }
+//
+//
+//            return loadedMovies;
+//        }        catch (EOFException eofException){
+//            // End of file reached
+//            return new ArrayList<>();
+        } catch (ClassNotFoundException e) {
+            throw new RuntimeException(e);
         }
     }
 }

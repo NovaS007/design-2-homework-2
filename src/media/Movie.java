@@ -42,11 +42,11 @@ public class Movie extends MediaItem{
 
     @Override
     public String summary() {
-        return mediaType + ", " +
-                getId() + ", " +
-                director + ", " +
-                getTitle() + ", " +
-                year + ", " +
-                runtimeMinutes;
+        return mediaType + "," +
+                getId() + "," +
+                director + "," +
+                getTitle() + "," +
+                year + "," +
+                runtimeMinutes + "\n";
     }
 }

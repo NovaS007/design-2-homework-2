@@ -20,14 +20,12 @@ public class FileSaver {
 
     public static void saveFileAsBinary(String binFileName, ArrayList<MediaItem>mediaItems) {
         try (ObjectOutputStream objectOutputStream = new ObjectOutputStream(new FileOutputStream(binFileName))) {
-            for (MediaItem item : mediaItems) {
-                objectOutputStream.writeObject(item);
+            objectOutputStream.writeObject(mediaItems);
             }
-
-        }
 
         catch (IOException e) {
             throw new RuntimeException(e);
+
+        }
         }
     }
-}
