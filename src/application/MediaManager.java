@@ -6,9 +6,15 @@ import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Scanner;
 
+/**
+ * Main application class for managing a media catalog.
+ */
 public class MediaManager {
     public static void main(String[] args) {
 
+
+        // Menu option constants
+        // Using final variables for better readability
         final int LIST_MEDIA = 1;
         final int ADD_MEDIA = 2;
         final int SAVE_CSV = 3;
@@ -18,6 +24,7 @@ public class MediaManager {
         int choice;
         int idNumber;
 
+        // Control variable for the main loop
         boolean continueProgram = true;
 
         String fileName;
@@ -35,12 +42,18 @@ public class MediaManager {
         }
 
         else {
-            System.out.println("Enter the bin file name of the catalog you would like to load the catalog");
+            System.out.println("Enter the base file name of the catalog you'd like to load (without extension):");
             fileName = sc.nextLine();
 
             try {
                 mediaCatalog = FileLoader.loadBinaryFile(fileName + ".bin");
-                idNumber = mediaCatalog.getLast().getId();
+
+                // Set idNumber to the highest existing ID in the loaded catalog
+                if (mediaCatalog.isEmpty()) {
+                    idNumber = 0;
+                }
+                else
+                    idNumber = mediaCatalog.getLast().getId();
             }
 
             catch (IOException ioException) {
@@ -49,11 +62,13 @@ public class MediaManager {
             }
         }
 
+        // Append file extensions
         String fileNameBin = fileName + ".bin";
         String fileNameCSV = fileName + ".csv";
 
         while (continueProgram) {
 
+            // Display menu
             System.out.println("Welcome to Media Manager! \n");
             System.out.println("=========================");
             System.out.println("Please select an option below:");
@@ -68,7 +83,7 @@ public class MediaManager {
             choice = sc.nextInt();
             sc.nextLine();
 
-
+            // Handle user choice
             switch (choice) {
 
                 case (LIST_MEDIA):
@@ -78,6 +93,7 @@ public class MediaManager {
                         System.out.println("The media catalog is currently empty. Please add some media items first.");
                     }
 
+                    // Display all media items; demonstrating polymorphism
                     else{
                         for (MediaItem item : mediaCatalog) {
                             System.out.println(item.summary());
@@ -89,12 +105,15 @@ public class MediaManager {
 
                 case (ADD_MEDIA):
 
+                    // Media type constants
+                    // Using final variables for better readability
                     final int BOOK = 1;
                     final int MOVIE = 2;
                     final int ALBUM = 3;
 
                     int mediaTypeChoice = 0;
 
+                    // Loop until a valid media type is selected
                     while (mediaTypeChoice < 1 || mediaTypeChoice > 3) {
 
                         System.out.println("What type of media would you like to add?");
@@ -121,6 +140,7 @@ public class MediaManager {
                                 int pageCount = sc.nextInt();
                                 sc.nextLine();
 
+                                // Increment idNumber for each new item added
                                 idNumber++;
                                 MediaItem newBook = new Book(idNumber, title, author, year, pageCount);
                                 mediaCatalog.add(newBook);
@@ -175,10 +195,12 @@ public class MediaManager {
 
                 case (SAVE_CSV):
                     FileSaver.saveFileAsText(fileNameCSV, mediaCatalog);
+                    System.out.println("Catalog saved to: " + fileNameCSV);
                     break;
 
                 case (EXPORT_BIN):
                     FileSaver.saveFileAsBinary(fileNameBin, mediaCatalog);
+                    System.out.println("Catalog exported to: " + fileNameBin);
                     break;
 
                 case (EXIT):
@@ -188,6 +210,7 @@ public class MediaManager {
                     if (saveChoice.equalsIgnoreCase("yes")){
                         FileSaver.saveFileAsBinary(fileNameBin, mediaCatalog);
                         FileSaver.saveFileAsText(fileNameCSV, mediaCatalog);
+                        System.out.println("Catalog saved to both " + fileNameBin + " and " + fileNameCSV + ".");
                     }
 
                     System.out.println("Thank you for using Media Manager! Goodbye.");
