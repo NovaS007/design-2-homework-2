@@ -65,17 +65,6 @@ public class FileLoader {
 
             return loadedMovies;
 
-
-//            while (objectInputStream != null) {
-//                MediaItem mediaItem = (MediaItem) objectInputStream.readObject();
-//                loadedMovies.add(mediaItem);
-//            }
-//
-//
-//            return loadedMovies;
-//        }        catch (EOFException eofException){
-//            // End of file reached
-//            return new ArrayList<>();
         } catch (ClassNotFoundException e) {
             throw new RuntimeException(e);
         }

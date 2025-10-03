@@ -24,18 +24,33 @@ public class MediaManager {
         Scanner sc = new Scanner(System.in);
         ArrayList<MediaItem> mediaCatalog = new ArrayList<>();
 
+        System.out.println("Would you like to load an existing catalog? (yes/no)");
+        String loadChoice = sc.nextLine();
 
-        try {
+        if (!loadChoice.equalsIgnoreCase("yes")) {
+            System.out.println("Starting a new catalog.");
+            System.out.println("Please name your new catalog:");
+            fileName = sc.nextLine();
+            idNumber = 0;
+        }
+
+        else {
             System.out.println("Enter the bin file name of the catalog you would like to load the catalog");
-            String fileNameBin = sc.nextLine() + ".bin";
-            mediaCatalog = FileLoader.loadBinaryFile(fileNameBin);
-            idNumber = mediaCatalog.getLast().getId() + 1;
+            fileName = sc.nextLine();
+
+            try {
+                mediaCatalog = FileLoader.loadBinaryFile(fileName + ".bin");
+                idNumber = mediaCatalog.getLast().getId();
+            }
+
+            catch (IOException ioException) {
+                System.out.println("No such file was found. Starting a new catalog titled " + fileName + ".");
+                idNumber = 0;
+            }
         }
 
-        catch (IOException ioException) {
-            System.out.println("No such file was found. Starting a new catalog.");
-            idNumber = 1;
-        }
+        String fileNameBin = fileName + ".bin";
+        String fileNameCSV = fileName + ".csv";
 
         while (continueProgram) {
 
@@ -57,9 +72,10 @@ public class MediaManager {
             switch (choice) {
 
                 case (LIST_MEDIA):
+                    System.out.println("\n");
 
                     if (mediaCatalog.isEmpty()) {
-                        System.out.println("The media catalog is currently empty. Please add some media items first. \n");
+                        System.out.println("The media catalog is currently empty. Please add some media items first.");
                     }
 
                     else{
@@ -67,6 +83,9 @@ public class MediaManager {
                             System.out.println(item.summary());
                         }
                     }
+
+                    System.out.println("\n");
+                    break;
 
                 case (ADD_MEDIA):
 
@@ -155,17 +174,11 @@ public class MediaManager {
                     break;
 
                 case (SAVE_CSV):
-                    System.out.println("Enter the file name (without the .csv extension): ");
-                    fileName = sc.nextLine() + ".csv";
-
-                    FileSaver.saveFileAsText(fileName, mediaCatalog);
+                    FileSaver.saveFileAsText(fileNameCSV, mediaCatalog);
                     break;
 
                 case (EXPORT_BIN):
-                    System.out.println("Enter the file name (without the .bin extension): ");
-                    fileName = sc.nextLine() + ".bin";
-
-                    FileSaver.saveFileAsBinary(fileName, mediaCatalog);
+                    FileSaver.saveFileAsBinary(fileNameBin, mediaCatalog);
                     break;
 
                 case (EXIT):
@@ -173,14 +186,8 @@ public class MediaManager {
                     String saveChoice = sc.nextLine();
 
                     if (saveChoice.equalsIgnoreCase("yes")){
-                        System.out.println("Enter the file name you would like to save this catalog as (without the extension):");
-                        fileName = sc.nextLine();
-
-                        String filenameBinExit = fileName + ".bin";
-                        String filenameCSVExit = fileName + ".csv";
-
-                        FileSaver.saveFileAsBinary(filenameBinExit, mediaCatalog);
-                        FileSaver.saveFileAsText(filenameCSVExit, mediaCatalog);
+                        FileSaver.saveFileAsBinary(fileNameBin, mediaCatalog);
+                        FileSaver.saveFileAsText(fileNameCSV, mediaCatalog);
                     }
 
                     System.out.println("Thank you for using Media Manager! Goodbye.");

@@ -44,11 +44,11 @@ public class Album extends MediaItem{
 
     @Override
     public String summary() {
-        return mediaType + "," +
-                getId() + "," +
-                artist + "," +
-                getTitle() + "," +
-                year + "," +
-                trackCount;
+        return "This is a: " + mediaType + ", " +
+                "ID Number: " + getId() + ", " +
+                "The artist is: " + artist + ", " +
+                "The title of this album is: " + getTitle() + ", " +
+                "This album was released in: " + year + ", " +
+                "This album has " + trackCount + " tracks.";
     }
 }
